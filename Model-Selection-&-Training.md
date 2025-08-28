@@ -1,1 +1,12 @@
-This is the wiki page for model training 
+# Data Collection
+
+# Data Preparation
+
+# Data Preprocessing
+
+# Model Selection
+
+# Model Training
+
+# Model Evaluation
+
