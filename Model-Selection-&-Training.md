@@ -32,7 +32,7 @@ In the following, the preprocessing steps are described in detail.
 
 Deep learning models benefit from input standardization. ESP-DL applies mean subtraction and standard deviation scaling on each channel. To this end, each image channel needs to be standardized. The normalization of pixel distributions across channels ensures that the network receives balanced inputs regardless of absolute pixel intensity or lighting conditions.
 
-Each pixel value p in channel c is transformed as:	​
+Each pixel value $p$ in channel $c$ is transformed as:	​
 
 $p' = \frac{p - \text{mean}_c}{\text{std}_c}$
 
