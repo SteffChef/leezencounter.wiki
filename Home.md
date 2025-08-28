@@ -4,4 +4,4 @@ Leezencounter is a university project carried out by master students of the Univ
 
 Fun Fact: A "Leeze" is a colloquial term for a bicycle, used particularly in the Münsterland region and the city of Münster. The term originates from “Masematte,” an old secret language of the working class in Münster.
 
-Keywords: TinyML, Edge Devices, Microcontrollers, Espressif, Bluetooth Low Energy, LoRaWAN, Object Detection
+**Keywords**: TinyML, Edge Devices, Microcontrollers, Espressif, Bluetooth Low Energy, LoRaWAN, Object Detection
