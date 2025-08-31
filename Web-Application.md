@@ -349,8 +349,6 @@ interface TTNPrediction {
 
 ### Technical Improvements
 - **Real-time Updates**: WebSocket integration for live data
-- **Offline Support**: Progressive Web App capabilities
-- **Multi-tenant**: Support for multiple organizations
 
 ## Contributing
 
@@ -375,7 +373,7 @@ interface TTNPrediction {
 
 ### Contact
 - **Project Team**: Master's students at University of Münster
-- **Course**: TinyAIoT Applications
+- **Course**: Project Seminar: TinyAIoT
 - **Institution**: University of Münster, Germany
 
 ---
