@@ -89,9 +89,24 @@ TODO: insert data augmentation parameter settings
 
 ## Dataset Creation
 
+The final dataset used for model training contains images from all three locations (cf. data collection section). The dataset was divided into a training, validation, and test set with a 70/20/10 split respectively. To this end, the [autoplit function from Ultralytics](https://docs.ultralytics.com/reference/data/split/#ultralytics.data.split.autosplit) was used. The following class encoding was used:
+```
+0 -> bicycle
+1 -> saddle
+```
+
+All three datasets (train, val, test) are stratified datasets, meaning that the dataset is split in such a way that the class distribution is preserved across its subsets.
+
 # Model Selection
+
+TinyML on MCUs comes with special challenges as the memory constraints are extreme compared to other edge devices. Thus, the possible models being able to run on the used MCU as very limited as well. Luckily, the [YOLO11n model from Ultralytics](https://docs.ultralytics.com/models/yolo11/) is compatible with the XIAO ESP32-S3 Sense MCU. Espressif demonstrated the model compression and model deployment for this model for the aforementioned hardware. Thus, we could be sure that the model would be suitable for our use case and would work in the end.
+
+Strengths of this model are that it is very lightweight (5.5 MB in `.pt` format) and is optimized for computational efficiency and speed. It also shows state-of-the-art performance on complex object detection datasets like COCO.
+
+We picked the COCO pre-trained version of YOLO11n as the COCO dataset contains a bicycle class. Thus, the pre-trained model already learned the features of a bike, allowing us to use fewer images to achieve better performance compared to from-scratch-training.
 
 # Model Training
 
 # Model Evaluation
 
+Model evaluations were carried out with a balanced test set as well. Both test set allocations showed nearly the same results, so no performance shifts due to changing image location distributions could be observed.
