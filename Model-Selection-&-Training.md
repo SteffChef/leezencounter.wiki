@@ -99,7 +99,7 @@ All three datasets (train, val, test) are stratified datasets, meaning that the 
 
 # Model Selection
 
-TinyML on MCUs comes with special challenges as the memory constraints are extreme compared to other edge devices. Thus, the possible models being able to run on the used MCU as very limited as well. Luckily, the [YOLO11n model from Ultralytics](https://docs.ultralytics.com/models/yolo11/) is compatible with the XIAO ESP32-S3 Sense MCU. Espressif demonstrated the model compression and model deployment for this model for the aforementioned hardware. Thus, we could be sure that the model would be suitable for our use case and would work in the end.
+TinyML on MCUs comes with special challenges as the memory constraints are extreme compared to other edge devices. Thus, the possible models being able to run on the used MCU are very limited as well. Luckily, the [YOLO11n model from Ultralytics](https://docs.ultralytics.com/models/yolo11/) is compatible with the XIAO ESP32-S3 Sense MCU. Espressif demonstrated the model compression and model deployment for this model for the aforementioned hardware. Thus, we could be sure that the model would be suitable for our use case and would work in the end.
 
 Strengths of this model are that it is very lightweight (5.5 MB in `.pt` format) and is optimized for computational efficiency and speed. It also shows state-of-the-art performance on complex object detection datasets like COCO.
 
