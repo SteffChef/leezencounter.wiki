@@ -3,14 +3,7 @@
 ## Overview
 
 The Leezencounter Web Application is a comprehensive monitoring dashboard for bicycle storage facilities (Leezenboxes) in Münster, Germany. Built as part of a TinyAIoT university project, it combines computer vision, IoT sensors, and web technologies to track bicycle occupancy patterns in real-time.
-
-## Project Context
-
-This application is the frontend component of a larger IoT ecosystem that monitors Leezenbox bicycle facilities using:
-- **Computer Vision**: YOLO object detection models for bicycle counting
-- **Edge Computing**: ESP32 microcontrollers for local processing
-- **LoRaWAN**: Low-power data transmission via The Things Network (TTN)
-- **Web Dashboard**: Real-time visualization and data management
+The underlying code for our webapplication can be found [here](https://github.com/SteffChef/leezencounter/tree/main/webapplication)
 
 ## Technology Stack
 
