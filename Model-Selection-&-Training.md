@@ -2,6 +2,8 @@
 
 # Data Preparation
 
+- frame extraction from video footage (security camera)
+
 # Data Preprocessing
 
 This section explains the preprocessing steps applied to raw images before adding them to the final dataset. The goal of this pipeline is to simulate the ESP32-S3 on-device image preprocessing as closely as possible, ensuring that the model was trained on images it will actually face in the real-world and, thus, its on-device performance does not degrade during runtime inference on the embedded hardware.
@@ -24,9 +26,19 @@ In the following, the preprocessing steps are described in detail.
 
 ### Correct Fisheye Distortion
 
+As one image source originates from security camera footages with highly fisheyed distortions, we had to correct this effect. Fisheye distortions show to have a significant impact on model performance if some model was not trained on such images. Since the model was pre-trained on images without this effect and the remaining images had not this effect as well, this effect had to be removed as far as possible.
+
+To this end, we made use of the [Defisheye](https://github.com/duducosmos/defisheye) Python package. This package allows to transform a fisheye image into a normal perspective view looking towards the center of the fisheye image. For this package, parameters like (perspective) field of view, type of fisheye lens (dtype) as well as the format of the fisheye lens image can be set. After trying different parameter settings and investigating the results visually for some sample images, we sticked to the default parameter configuration shown in the top-level Readme (i.e., repository page) of the package as they showed the best results with minimal loss of boarder pixels.
+
+The images taken by the on-device camera with the increased lens showed a slight fisheye effect as well. However, the effect is only minimal and matches the same amount of distortion of the corrected security camera images. Thus, we did not apply a fisheye correction to this set of images.
+
 ### Ensure RGB888 color model
 
+Embedded devices support many different pixel formats. However, in the deep learning domain, RGB888 is the de facto standard. Thus, we made sure that each images matches this pixel format by using [OpenCV](https://docs.opencv.org/3.4/de/d25/imgproc_color_conversions.html) to load the image in RGB format or rearrange the color channels to RGB.
+
 ### Image Resizing
+
+The XIAO ESP32-S3 Sense MCU captured images in a 800x600 resolution. The collected images, however, were recorded at a higher resolution (1600x1200). As each image gets automatically resized to match the input layer tensor shape (i.e., 600x600x3 for a single-batched tensor) when fed into the model, we simulated the on-device capturing of images and image resizing. Therefore, the nearest-neighbor interpolation was used to match the same interpolation method of the ESP-DL package for the ESP32-S3.
 
 ### Per-channel Standardization
 
@@ -44,9 +56,36 @@ Per-channel normalization stabilizes inference performance across varying illumi
 
 ### Quantization
 
+To optimize inference speed and reduce memory consumption, ESP-DL quantizes normalized image values into fixed-point integers (int8 or int16). After standardization, values are scaled using a quantization factor derived from the model’s input exponent (``DL_SCALE(exponent)`` in ESP-DL). Values are then cast to either int8 or int16, depending on the model configuration (cf. [ImagePreprocessor C++ class from ESP-DL](https://github.com/espressif/esp-dl/blob/master/esp-dl/vision/image/dl_image_preprocessor.cpp)). The Python pipeline simulates this via conversion through RGB565 and back to RGB888, which introduces quantization and banding effects consistent with device-side preprocessing.
+
+Training with quantized input ensures that the model learns to be robust against precision loss and color discretization present in the deployment environment.
+
 ### JPEG Encoding
 
+Images captured by ESP32-S3 devices are typically JPEG-compressed to reduce and memory requirements. JPEG encoding introduces artifacts that can affect feature extraction by deep learning models. The images captured for model predictions in production are of lower JPEG quality due to memory constraints. Thus, compression artifacts present in on-device captured images are simulated beforehand and JPEG compression is integrated into training images. ESP-IDF defines JPEG quality on a scale from 0–63, whereas OpenCV defines this JPEG quality from 0-100. In OpenCV, higher numbers represent better quality whereas in ESP-IDF lower values represent better quality (e.g., ESP-IDF quality = 12 → OpenCV quality ≈ 81). A mapping function converts this range to the PC-side OpenCV’s JPEG quality scale. Images are saved with this mapped quality, introducing the same compression noise as in real-world inference.
+
+Incorporating JPEG compression in preprocessing ensures that the trained model is resilient to compression artifacts, preventing accuracy drops during deployment.
+
 ## Data Augmentation
+
+In order to artificially increase the training dataset and make the model robust to changing environment settings in production, a variety of data augmentation techniques was applied. The [data augmentation pipeline from Ultralytics](https://docs.ultralytics.com/guides/yolo-data-augmentation/) was used. The following parameters we tried out with different values:
+
+**Color Space Augmentations**
+- `hsv_s` - Hue Augmentation
+- `hsv_h` - Saturation Augmentation
+- `hsv_v` - Brightness Augmentation
+
+**Geometric Augmentations**
+- `degrees` - Rotations
+- `scale` - Image Scaling
+- `flipup` - Flip Up-Down
+- `fliplr` - Flip Left-Right
+
+The following configurations were used for the final model training:
+
+```
+TODO: insert data augmentation parameter settings
+```
 
 ## Dataset Creation
 
