@@ -83,21 +83,20 @@ In order to artificially increase the training dataset and make the model robust
 
 The following configurations were used for the final model training:
 
-```
-TODO: insert data augmentation parameter settings
-```
 ### Augmentation Parameters
-  hsv_s: 0.5    
-  hsv_h: 0.015  
-  hsv_v: 0.5 
-  degrees: 10
-  scale: 0.1
-  flipud: 0.5
-  fliplr: 0.5
+  - hsv_s: 0.5    
+  - hsv_h: 0.015  
+  - hsv_v: 0.5 
+  - degrees: 10
+  - scale: 0.1
+  - flipud: 0.5
+  - fliplr: 0.5
 
 ## Dataset Creation
 
-The final dataset used for model training contains images from all three locations (cf. data collection section). The dataset was divided into a training, validation, and test set with a 70/20/10 split respectively. To this end, the [autoplit function from Ultralytics](https://docs.ultralytics.com/reference/data/split/#ultralytics.data.split.autosplit) was used. The following class encoding was used:
+The final dataset used for model training contains images from all three locations (cf. data collection section). The dataset was divided into a training, validation, and test set with a 70/20/10 split respectively. The data from the training and validation dataset are mannually rotated randomly by +/-90° and added to the original training and validation dataset as the final training and validation set. The test set was unchanged.
+     
+To this end, the [autoplit function from Ultralytics](https://docs.ultralytics.com/reference/data/split/#ultralytics.data.split.autosplit) was used. The following class encoding was used:
 ```
 0 -> bicycle
 1 -> saddle
