@@ -68,7 +68,7 @@ Incorporating JPEG compression in preprocessing ensures that the trained model i
 
 ## Data Augmentation
 
-In order to artificially increase the training dataset and make the model robust to changing environment settings in production, a variety of data augmentation techniques was applied. The [data augmentation pipeline from Ultralytics](https://docs.ultralytics.com/guides/yolo-data-augmentation/) was used. The following parameters we tried out with different values:
+In order to artificially increase the training dataset and make the model robust to changing environment settings in production, a variety of data augmentation techniques was applied. The [data augmentation pipeline from Ultralytics](https://docs.ultralytics.com/guides/yolo-data-augmentation/) was used. The following parameters we tried out with different values during model training:
 
 **Color Space Augmentations**
 - `hsv_s` - Hue Augmentation
