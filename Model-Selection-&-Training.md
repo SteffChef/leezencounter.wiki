@@ -86,6 +86,14 @@ The following configurations were used for the final model training:
 ```
 TODO: insert data augmentation parameter settings
 ```
+### Augmentation Parameters
+  hsv_s: 0.5    
+  hsv_h: 0.015  
+  hsv_v: 0.5 
+  degrees: 10
+  scale: 0.1
+  flipud: 0.5
+  fliplr: 0.5
 
 ## Dataset Creation
 
