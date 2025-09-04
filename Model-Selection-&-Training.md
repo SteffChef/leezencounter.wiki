@@ -3,6 +3,11 @@
 # Data Preparation
 
 - frame extraction from video footage (security camera)
+
+<details>
+
+<summary>OpenCV Code Snippet for Frame Extraction</summary>
+
 ```python
 
 import cv2
@@ -62,6 +67,8 @@ for i, (start_time, end_time) in enumerate(time_ranges):
 cap.release()
 print("Finished extracting frames.")
 ```
+
+</details>
 
 # Data Preprocessing
 
