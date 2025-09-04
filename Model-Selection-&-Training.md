@@ -81,16 +81,15 @@ In order to artificially increase the training dataset and make the model robust
 - `flipup` - Flip Up-Down
 - `fliplr` - Flip Left-Right
 
-The following configurations were used for the final model training:
+The following augmentation configurations were used for the final model training:
 
-### Augmentation Parameters
-  - hsv_s: 0.5    
-  - hsv_h: 0.015  
-  - hsv_v: 0.5 
-  - degrees: 10
-  - scale: 0.1
-  - flipud: 0.5
-  - fliplr: 0.5
+  - ``hsv_s``: 0.5    
+  - ``hsv_h``: 0.015  
+  - ``hsv_v``: 0.5 
+  - ``degrees``: 10
+  - ``scale``: 0.1
+  - ``flipud``: 0.5
+  - ``fliplr``: 0.5
 
 ## Dataset Creation
 
