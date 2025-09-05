@@ -1,1 +1,31 @@
-This is the wiki page for model conversion and model deployment
+This page explains the steps for converting the fine-tuned YOLO11n model to the hardware-compatible `.espdl` format as well as its deployment.
+
+# Model Conversion
+
+As the [XIAO ESP32-S3 Sense MCU](wiki.seeedstudio.com/xiao_esp32s3_getting_started) does not support to run PyTorch models natively, one needs can convert it to the vendor-specific `.espdl` format. However, `.espdl` it not the only model format that can be deployed on the aforementioned MCU. We also investigated the compatibility and feasibility of a TensorFlow Lite model deployment. After some research, we found out that the TensorFlow Lite format provides far less flexibility compared to `.espdl`: `.tflite` models consume more memory and reserve most of the PSRAM available, which makes it not feasible to acquire memory for other tasks like capturing and storing image data temporarily. `.espdl` models make use of [zero-copy deserialization](https://rkyv.org/zero-copy-deserialization.html), allowing for efficient memory management and, thus, consumes less memory that can be utilized for other tasks. Further, `.espdl` models are specialized for Espressif MCUs and allow for utilization of their mechanisms (e.g., dual-core scheduling), which increases on-device inferences as well as power and memory consumptions.
+
+For these reasons, we decided to use the `.espdl` format as well. In order to deploy a YOLO11n model on the aforementioned MCU, the model needs to be quantized. Therefore, Espressif provides [ESP-PPQ](https://github.com/espressif/esp-ppq/tree/master), a fork of [PPQ from OpenPPL](https://github.com/OpenPPL/ppq) specifically tailored to meet the needs of Espressif MCU model deployments.
+
+Currently, ESP-PPQ supports [ONNX](https://onnx.ai/), PyTorch, and TensorFlow models. During the quantization process, PyTorch and TensorFlow models are first converted to ONNX models, so each model can safely converted to ONNX first before being quantized without any risks of changing model architectures.
+
+## Convert YOLO11n to ONNX
+
+We used the [official deployment guide from Espressif for model conversion, quantization, and deployment of YOLO11n](https://docs.espressif.com/projects/esp-dl/en/latest/tutorials/how_to_deploy_yolo11n.html#model-quantization) and adjusted some steps to meet our requirements.
+
+YOLO11n model inferences on PC-side differ may from MCU on-device inferences. Thus, the authors of modified the YOLO11n PyTorch model by replacing the attention and detect layers in the model architectures. More specifically, the forward methods of attention and detect layers get replaced. They argue this step with the following obtained advantages: 
+
+- *"Faster inference. Compared to the original yolo11n model, operations related to decoding bounding boxes in Detect head are moved from the inference pass to the post-processing phase, resulting in a significant reduction in inference latency. On one hand, operations like Conv, Transpose, Slice, Split and Concat are time-consuming when applied during inference pass. On the other hand, the inference outputs are first filtered using a score threshold before decoding the boxes in the post-processing pass, which significantly reduces the number of calculations, thereby accelerating the overall inference speed."*
+
+- *"Lower quantization Error. The Concat and Add operators adopt joint quantization in ESP-PPQ. To reduce quantization errors, the box and score are output by separate branches, rather than being concatenated, due to the significant difference in their ranges. Similarly, since the ranges of the two inputs of Add and Sub differ significantly, the calculations are performed in the post-processing phase to avoid quantization errors."*
+
+More interestingly, these architecture adjustments are necessary when using the [YOLO11n Postprocessor pipeline from the C/C++ code base for on-device inference](https://github.com/espressif/esp-dl/tree/master/esp-dl/vision/detect) as it specifies the output names for the final layer, which are accessed by the `.espdl` model during on-device inference.
+
+To this end, they provided a [custom script](https://github.com/espressif/esp-dl/blob/b3eb257/models/coco_detect/models/export_onnx.py), which we integrated into our code base. This code gets refactored to meet common Python coding standards (e.g., Ruff, MyPy typing, etc.) and capsulated into the [`YoloConverter`](https://github.com/SteffChef/leezencounter/blob/main/model-deployment/model_conversion/utils/yolo_converter.py#L138) class. The [`yolo2onnx`](https://github.com/SteffChef/leezencounter/blob/main/model-deployment/pyproject.toml#L65) CLI command facilitates the model conversion to ONNX.
+
+At the time writing this documentation, the conversion to ONNX only works for the ONNX opset version 13, which is why it is set as a default setting for the CLI. A batch size of `1` is necessary as well as the subsequent quantization only works for the mentioned batch size. Dynamic axes for ONNX export were also tested but ended up in runtime errors during model quantization, which is why the `dynamic` parameter is set to `False` as a default.
+
+## Conversion and Quantization of ONNX model to `.espdl`
+
+# Model Deployment
+
+For model deployment, 
