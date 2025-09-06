@@ -26,6 +26,16 @@ At the time writing this documentation, the conversion to ONNX only works for th
 
 ## Conversion and Quantization of ONNX model to `.espdl`
 
+We tested and evaluated PTQ and QAT methods for model compression.
+
+### Post-training Quantization
+
+For the conversion to `.espdl`, the ONNX model gets quantized. Espressif provided a [set of files for model conversion](https://docs.espressif.com/projects/esp-dl/en/latest/tutorials/how_to_deploy_yolo11n.html#calibration-dataset). We integrated the code into our code base and implemented the [`OnnxQuantizer`](https://github.com/SteffChef/leezencounter/blob/main/model-deployment/model_conversion/utils/onnx_converter.py#L17) for this purpose.
+
+We used our full combined and preprocessed dataset as a calibration dataset as up to 1000 images are recommended for calibration.
+
+### Quantization-aware Training
+
 # Model Deployment
 
 For model deployment, 
