@@ -26,7 +26,7 @@ At the time writing this documentation, the conversion to ONNX only works for th
 
 ## Conversion and Quantization of ONNX model to `.espdl`
 
-We tested and evaluated PTQ and QAT methods for model compression.
+We tested and evaluated Post-training Quantization (PTQ) and Quantization-aware Training (QAT) methods for model compression.
 
 ### Post-training Quantization
 
@@ -34,8 +34,10 @@ For the conversion to `.espdl`, the ONNX model gets quantized. Espressif provide
 
 We used our full combined and preprocessed dataset as a calibration dataset as up to 1000 images are recommended for calibration.
 
+ESP-PPQ allows int8 and int16 quantization für the ESP32S3. However, compressing the YOLO11n model to int16 exceeded the memory required for model deployment. Even mixed precision quantization ([see corresponding Espressif guide](https://docs.espressif.com/projects/esp-dl/en/latest/tutorials/how_to_deploy_yolo11n.html#mixed-precision-horizontal-layer-split-quantization)) exceeded the on-device memory. Thus, int8 quantization was the only option for PTQ.
+
+During the project timeframe, we experienced the following model performance issue: Contrary to the [official YOLO11n int8 quantization guide](https://docs.espressif.com/projects/esp-dl/en/latest/tutorials/how_to_deploy_yolo11n.html#bit-default-configuration-quantization), inserting `QuantizationSettingFactory.espdl_setting()` for the `setting` parameter of the `espdl_quantize_onnx` function the quantized model's performance drop significantly, resulting in only few to no detected objects for the test data after deploying the model on the chip. After reverting the ESP-PPQ dependency to the `9445ddd436321189231c824f5b8e02b96e132bd0` commit hash (unfortunately, no package versioning was provided by the maintainer) and leaving the `setting` parameter of the `espdl_quantize_onnx` function blank resulted in the original model's performance. We assume that either the dependency updates or the `QuantizationSettingFactory.espdl_setting()` settings had a destructive impact on the quantized model's performance.
+
 ### Quantization-aware Training
 
 # Model Deployment
-
-For model deployment, 
