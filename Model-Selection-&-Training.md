@@ -236,8 +236,16 @@ The loss function of YOLO consists of multiple components. Since we restricted t
 
 </details>
 
+# Model Evaluation
+
 Model runs were evaluated based on the best train and validation set performances as test set model validation was not supported out-of-the-box for the W&B Ultralytics integration. Thus, test set performances were evaluated afterwards for most promising model.
 
-# Model Evaluation
+For the performance evaluation, we considered the following metrics:
+- Precision
+- Recall
+- AP@50
+- AP@50-95
+- Train and Validation Box Losses
+- Train and Validation DFL Losses
 
 Model evaluations were carried out with a balanced test set as well. Both test set allocations showed nearly the same results, so no performance shifts due to changing image location distributions could be observed.
