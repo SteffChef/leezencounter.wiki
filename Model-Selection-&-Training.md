@@ -179,6 +179,67 @@ We picked the COCO pre-trained version of YOLO11n as the COCO dataset contains a
 
 # Model Training
 
+We leveraged the [Ultralytics training interface for YOLO models](https://docs.ultralytics.com/modes/train/) for our model trainings, which provides an easy-to-use pipeline for model training and evaluation on the validation dataset. Our custom datasets and trained models were stored and versioned in a S3-compatible object storage on DigitalOcean. Both the datasets and models are versioned using [DVC](https://dvc.org/). 
+
+Each custom dataset is described via a data YAML config according to the [Ultralytics custom dataset guide](https://docs.ultralytics.com/yolov5/tutorials/train_custom_data/). The class mapping is as follows:
+- `0` -> bicycle
+- `1` -> saddle
+
+A sample dataset YAML config can be found below.
+
+<details>
+
+<summary>Dataset YAML config of final dataset used for model training</summary>
+
+```yaml
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+path: ./datasets/combined_preprocessed/YOLO/
+
+# Single folder with all images - YOLO will auto-split
+train: autosplit_train.txt
+val: autosplit_val.txt
+test: autosplit_test.txt
+
+# Number of classes
+nc: 2
+
+# RGB images
+channels: 3
+
+# Class names
+names:
+  0: bicycle
+  1: saddle
+```
+
+</details>
+
+All model experiments are tracked via [Weights & Biases](https://wandb.ai/site/) (W&B). Ultralytics comes with a [W&B integration](https://docs.ultralytics.com/integrations/weights-biases/), allowing fast and visual model evaluation.
+
+To facilitate model training and enable the starting of training jobs via the CLI, a custom [`Trainer` class](https://github.com/SteffChef/leezencounter/blob/main/model-training/model_training/trainer.py) was implemented. To start a model training job, a YAML config has to be created, containing information about the dataset used and augmentation parameters. A sample YAML config can be found [here](https://github.com/SteffChef/leezencounter/blob/main/model-training/configs/yolo11n_sample_config.yaml).
+
+We tested many different training configurations. We evaluated the detection problem of a single-class and dual-class approach (i.e., bicycle/saddle only vs. both classes), different augmentation settings, freezing backbone parameters, and different weighting of multi-component loss function. The best performance could be achieved for the following settings:
+- bicycle class only
+- versatile augmentation (cf. section on Data Augmentation for exact parameters)
+- disabled frozen layers in backbone
+- custom weighting of multi-component loss function
+
+The loss function of YOLO consists of multiple components. Since we restricted the detection problem to a single class detection scenario, we lowered the class loss influence but increased the influence of the box loss and distribution focal loss. The corresponding training arguments can be set for the Ultralytics YOLO model. More information is presented on the [Train Settings page of Ultralytics](https://docs.ultralytics.com/modes/train/#train-settings). Our parameter settings for the custom loss function can be seen below:
+
+<details>
+
+<summary>Final Multi-component Loss Function Weights</summary>
+
+```yaml
+  dfl: 2.5
+  box: 10.0
+  cls: 0.1
+```
+
+</details>
+
+Model runs were evaluated based on the best train and validation set performances as test set model validation was not supported out-of-the-box for the W&B Ultralytics integration. Thus, test set performances were evaluated afterwards for most promising model.
+
 # Model Evaluation
 
 Model evaluations were carried out with a balanced test set as well. Both test set allocations showed nearly the same results, so no performance shifts due to changing image location distributions could be observed.
