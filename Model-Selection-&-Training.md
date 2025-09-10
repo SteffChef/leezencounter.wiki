@@ -236,6 +236,8 @@ The loss function of YOLO consists of multiple components. Since we restricted t
 
 </details>
 
+We trained each model for 300 epochs and applied early stopping to prevent overfitting. To further reduce the risk of overfitting, we added a 10% dropout rate. To enable smooth convergence, linear learning rate scheduling with five warm-up iterations was applied. The default learning rate provided by Ultralytics for the YOLO11n was used as it showed very good convergence.
+
 # Model Evaluation
 
 Model runs were evaluated based on the best train and validation set performances as test set model validation was not supported out-of-the-box for the W&B Ultralytics integration. Thus, test set performances were evaluated afterwards for most promising model.
