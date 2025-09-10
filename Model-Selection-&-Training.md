@@ -181,9 +181,7 @@ We picked the COCO pre-trained version of YOLO11n as the COCO dataset contains a
 
 We leveraged the [Ultralytics training interface for YOLO models](https://docs.ultralytics.com/modes/train/) for our model trainings, which provides an easy-to-use pipeline for model training and evaluation on the validation dataset. Our custom datasets and trained models were stored and versioned in a S3-compatible object storage on DigitalOcean. Both the datasets and models are versioned using [DVC](https://dvc.org/). 
 
-Each custom dataset is described via a data YAML config according to the [Ultralytics custom dataset guide](https://docs.ultralytics.com/yolov5/tutorials/train_custom_data/). The class mapping is as follows:
-- `0` -> bicycle
-- `1` -> saddle
+Each custom dataset is described via a data YAML config according to the [Ultralytics custom dataset guide](https://docs.ultralytics.com/yolov5/tutorials/train_custom_data/).
 
 A sample dataset YAML config can be found below.
 
