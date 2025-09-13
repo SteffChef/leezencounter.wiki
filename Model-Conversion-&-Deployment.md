@@ -44,34 +44,66 @@ As QAT is the most promising technique for preserving model performance accordin
 
 The provided example with the toy data (i.e., COCO) provided by the authors works. However, as soon as the COCO dataset got replaced by our training dataset, the QAT pipeline failed with an internal error: during the quantized model's inference, the [postprocessing of the `TorchExecutor` forward function](https://github.com/espressif/esp-ppq/blob/master/esp_ppq/executor/torch.py#L451) resulted in an out-of-bounds error when iterating over the raw model predictions (i.e., feature maps of bounding boxes). After tedious debugging, we couldn't come up with a fix and, thus, decided to reject this approach as the int8 PTQ already resulted in very good performance and we expected negligible improvements with QAT. We assume that the quantized model trained on our dataset outputs an incompatible output feature map that does not align with the hard-coded postprocessing of the `TorchExecutor`.
 
-# Model Deployment
-For the model deployment you need the compressed `.espdl` file, which contains the corresponding YOLO11n model. This file should be placed in the `model-deployment/coco_detect/models/` folder. 
+# Model Conversion and Deployment in practice
+The following provides a guide to the functions implemented and the steps required to convert and deploy a model onto an ESP32S3.
 
-Change parameters for the detection thresholds in model-deployment/coco_detect/coco_detect.cpp. There, the first parameters after m_model represents the confidence and IoU threshold and the max detection value, in this case 25%, 70% and 100 respectively:
+## Conversion Requirements
+- Install requirements with uv:
+  
+      uv sync
+
+- Ensure you have pulled the dvc dataset
+- Put a `yolo11n.pt` model in the `model-deployment/coco_detect/models/` folder
+- Optional: Change parameters of paths and constants in `model-deployment/model_conversion/core/`
+
+## Conversion
+
+### Prepare the data for model conversion
+This script is the first step in the pipeline and is responsible for preparing the dataset for model conversion and evaluation. It begins by creating all necessary directories for the project. The script then resizes the original images to the model's required input shape and cleans up the calibration directory to only include test images. Finally, it converts the YOLO `.txt` format ground truth labels into `.csv` files with absolute pixel coordinates, making them ready for performance evaluation.
+
+      python -m model_conversion.prepare_data
 
 
-    new dl::detect::yolo11PostProcessor(m_model, 0.25, 0.7, 100, {{8, 8, 4, 4}, {16, 16, 8, 8}, {32, 32, 16, 16}});
+### Evaluate model and generate `.espdl` file
+This script orchestrates the core model conversion and evaluation process. It starts by generating baseline predictions using the original `.pt` model. Next, it converts the PyTorch model to the ONNX format. This ONNX model is then quantized to an 8-bit integer `.espdl` model, which is optimized for the ESP32 hardware. The script concludes by performing a comprehensive evaluation of both the original and the quantized models, comparing key performance metrics such as mean Average Precision (mAP), precision, and recall, and printing a detailed comparison. It uses the TorchExecutor to accurately simulate the performance of the ESP32S3 model. TODO
+  
+      python -m model_conversion.run_evaluation
+
+
+### Visualize performance of model on images based on predictions
+This utility script provides a visual representation of the model's performance on the test images. It draws bounding boxes for ground truth, true positives (TP), and false positives (FP) on the images, which helps in qualitatively assessing the model's accuracy. The script can be run for all object classes or filtered to visualize the performance for a specific class. Additionally, it generates a summary of images with the most false positives and false negatives to aid in error analysis.
+  
+      python -m model_conversion.visualize_evaluation --class_name bicycle  
+
+
+
+## Deployment Requirements
+- Ensure that the generated `.espdl` file, which is automatically placed in the `model-deployment/coco_detect/models` folder when the above steps are followed, is actually in the folder.
+- Ensure that the ESP-IDF Environment is correctly setup and the virtual environment is active to deploy the program to the ESP. (See [here](https://pinto-bobcat-b66.notion.site/Setup-Instructions-ESP-DL-1cc043907cbe803e8b89fe3b5594d13f) for instructions)
+- Optional: Change parameters for the detection thresholds in `model-deployment/coco_detect/coco_detect.cpp`. There, the first parameters after `m_model` represents the confidence and IoU threshold and the max detection value, in this case 25%, 70% and 100 respectively:
+  
+      new dl::detect::yolo11PostProcessor(m_model, 0.25, 0.7, 100, {{8, 8, 4, 4}, {16, 16, 8, 8}, {32, 32, 16, 16}});
 
 
 ## Deployment
 This deployment is tested for ESP32S3.
 
 - It will use the `.espdl` file from `model-deployment/coco_detect/models/` automatically. 
-- Ensure the ESP-DL Environment is correctly setup and you are in your virtual environment to deploy the program to your ESP. (See [here](https://pinto-bobcat-b66.notion.site/Setup-Instructions-ESP-DL-1cc043907cbe803e8b89fe3b5594d13f) for instructions)
 - Move into `./yolo11_detect/` to build the program. Use the following command to build the program:
- 
-
-    idf.py fullclean build flash monitor
-
-
-### Bugs before build
-- if the build is crashing, it might be due to a too big image. Reduce the size with the help of the `model_deployment.ipynb` or some other software. The yolo11n is trained on images of size 640x640. Smaller resolutions also work.
-- make sure you are in your esp-idf virtual environment with Python 3.10
-- sometimes you have to set the IDF_TARGET again:
-
-
-    unset IDF_TARGET
-    idf.py set-target esp32s3
+  
+      idf.py fullclean build flash monitor
 
 
 
+## Bugs before build
+- If the build is crashing, it might be due to a too large image. Reduce the size of the image. The yolo11n is trained on images of size 640x640. Smaller resolutions also work.
+- Make sure you are in your ESP-IDF virtual environment with Python 3.10
+- Sometimes the IDF_TARGET has to be set again:
+  
+      unset IDF_TARGET
+      idf.py set-target esp32s3
+
+
+
+## Prediction on a single image
+To just make a prediction on a single image, use this official example of espressif https://github.com/espressif/esp-dl/tree/master/examples/yolo11_detect. There, copy an image into the corresponding 'img' folder with the correct name. Other changes to some variables may also be necessary. As our end product involves more than just predicting a single image, we haven't included this in our repository.
