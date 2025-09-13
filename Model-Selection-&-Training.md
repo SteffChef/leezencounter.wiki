@@ -247,6 +247,7 @@ For the performance evaluation on the validation dataset, we considered the foll
 - Recall
 - AP@50
 - AP@50-95
+- Intersection over Union (IoU)
 - Train and Validation Box Losses
 - Train and Validation DFL Losses
 
