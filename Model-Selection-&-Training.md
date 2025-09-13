@@ -242,12 +242,24 @@ We trained each model for 300 epochs and applied early stopping to prevent overf
 
 Model runs were evaluated based on the best train and validation set performances as test set model validation was not supported out-of-the-box for the W&B Ultralytics integration. Thus, test set performances were evaluated afterwards for most promising models, each with the corresponding `best.pt` model.
 
-For the performance evaluation, we considered the following metrics:
+For the performance evaluation on the validation dataset, we considered the following metrics:
 - Precision
 - Recall
 - AP@50
 - AP@50-95
 - Train and Validation Box Losses
 - Train and Validation DFL Losses
+
+We report the following test set performances:
+
+| Metric        | Performance on Test Dataset |
+|---------------|-----------------------------|
+| **AP@50**     | 90.58%                      |
+| **Precision** | 87.37%                      |
+| **Recall**    | 92.74%                      |
+| **IoU**       | 79.56%                      |
+| **True Pos.** | 498                         |
+| **False Pos.**| 72                          |
+| **False Neg.**| 39                          |
 
 Model evaluations were carried out with a balanced test set as well. Both test set allocations showed nearly the same results, so no performance shifts due to changing image location distributions could be observed.
