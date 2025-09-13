@@ -45,3 +45,33 @@ As QAT is the most promising technique for preserving model performance accordin
 The provided example with the toy data (i.e., COCO) provided by the authors works. However, as soon as the COCO dataset got replaced by our training dataset, the QAT pipeline failed with an internal error: during the quantized model's inference, the [postprocessing of the `TorchExecutor` forward function](https://github.com/espressif/esp-ppq/blob/master/esp_ppq/executor/torch.py#L451) resulted in an out-of-bounds error when iterating over the raw model predictions (i.e., feature maps of bounding boxes). After tedious debugging, we couldn't come up with a fix and, thus, decided to reject this approach as the int8 PTQ already resulted in very good performance and we expected negligible improvements with QAT. We assume that the quantized model trained on our dataset outputs an incompatible output feature map that does not align with the hard-coded postprocessing of the `TorchExecutor`.
 
 # Model Deployment
+For the model deployment you need the compressed `.espdl` file, which contains the corresponding YOLO11n model. This file should be placed in the `model-deployment/coco_detect/models/` folder. 
+
+Change parameters for the detection thresholds in model-deployment/coco_detect/coco_detect.cpp. There, the first parameters after m_model represents the confidence and IoU threshold and the max detection value, in this case 25%, 70% and 100 respectively:
+
+
+    new dl::detect::yolo11PostProcessor(m_model, 0.25, 0.7, 100, {{8, 8, 4, 4}, {16, 16, 8, 8}, {32, 32, 16, 16}});
+
+
+## Deployment
+This deployment is tested for ESP32S3.
+
+- It will use the `.espdl` file from `model-deployment/coco_detect/models/` automatically. 
+- Ensure the ESP-DL Environment is correctly setup and you are in your virtual environment to deploy the program to your ESP. (See [here](https://pinto-bobcat-b66.notion.site/Setup-Instructions-ESP-DL-1cc043907cbe803e8b89fe3b5594d13f) for instructions)
+- Move into `./yolo11_detect/` to build the program. Use the following command to build the program:
+ 
+
+    idf.py fullclean build flash monitor
+
+
+### Bugs before build
+- if the build is crashing, it might be due to a too big image. Reduce the size with the help of the `model_deployment.ipynb` or some other software. The yolo11n is trained on images of size 640x640. Smaller resolutions also work.
+- make sure you are in your esp-idf virtual environment with Python 3.10
+- sometimes you have to set the IDF_TARGET again:
+
+
+    unset IDF_TARGET
+    idf.py set-target esp32s3
+
+
+
