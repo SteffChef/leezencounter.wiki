@@ -53,6 +53,9 @@ The following provides a guide to the functions implemented and the steps requir
       uv sync
 
 - Ensure you have pulled the dvc dataset
+  
+      dvc pull datasets
+
 - Put a `yolo11n.pt` model in the `model-deployment/coco_detect/models/` folder
 - Optional: Change parameters of paths and constants in `model-deployment/model_conversion/core/`
 
