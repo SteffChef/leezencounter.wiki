@@ -70,7 +70,7 @@ This script is the first step in the pipeline and is responsible for preparing t
 ### Evaluate model and generate `.espdl` file
 This script orchestrates the core model conversion and evaluation process. It starts by generating baseline predictions using the original `.pt` model. Next, it converts the PyTorch model to the ONNX format. This ONNX model is then quantized to an 8-bit integer `.espdl` model, which is optimized for the ESP32S3 hardware. The script concludes by performing a comprehensive evaluation of both the original and the quantized models, comparing key performance metrics such as mean Average Precision (mAP), precision, and recall, and printing a detailed comparison.
 
-It also uses the TorchExecutor to accurately simulate the performance of the ESP32S3 model.
+For accurately evaluating the performance of the `.espdl` model, it uses the TorchExecutor.
 The workflow leverages a TorchExecutor from the ppq library to run the quantized model. This executor takes the quantized model graph and performs inference, outputting the raw feature maps of the model. They do not directly provide bounding box coordinates but rather encoded information about potential objects. Therefore, pre-processing of the input image and post-processing of the output feature maps are crucial steps.
 
 Before an image is fed into the model for inference, it must be pre-processed to match the ESP32S3 model's input requirements. This involves resizing the image to the correct dimensions, normalizing its pixel values by adjusting for mean and standard deviation, and finally converting it into a PyTorch tensor.
