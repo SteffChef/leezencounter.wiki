@@ -268,3 +268,61 @@ We report the following test set performances:
 | **False Neg.**| 39                          |
 
 Model evaluations were carried out with a balanced test set as well. Both test set allocations showed nearly the same results, so no performance shifts due to changing image location distributions could be observed. It should be noted that some false positives were correctly predicted but not labelled due to human error or difficulty in differentiating between bikes. Therefore, in some cases, the predictions were more accurate than human labelling.
+
+# Code Quality
+
+Throughout the model training sub-repo, coding best practices and high quality code was ensured. Typing, linting, code formatting, can be executed locally on all `.py` and `.yaml` files by running the custom CLI commands through the [Poe the Poet package](https://poethepoet.natn.io/). Each of these commands are triggered and ran remotely on GitHub Actions when commits to Pull Requests or the main branch are added.
+
+## Typing
+
+### MyPy
+- CLI command: `poe typing`
+- Extensions: Pydantic
+- Python Version: 3.10
+- Options: Missing imports are ignored
+
+## Linting
+
+### Ruff
+- CLI commands: `poe lint` (run Ruff linter), `poe lint-fix` or `poe lint --fix` (auto-fix Ruff linting errors)
+- Configs: ``line-length`` = 120, rules = `['E', 'F', 'I']`
+
+### Pylint
+Ignored warnings:
+
+```text
+"C0103",  # invalid-name
+"C0114",  # missing-module-docstring
+"W1203",  # logging-fstring-interpolation
+"E0213",  # no-self-argument
+"E1101",  # no-member
+"W0511",  # To-Dos
+"R0903"   # too-few-public-methods
+```
+
+### YAML-Lint
+Checks YAML files in `configs/` directory.
+
+- CLI command: `poe yamllint`
+- Arguments: ``-f parsable``
+
+## Formatting
+
+Ruff code formatting:
+- CLI command: `poe fmt`
+
+isort for sorted import statements:
+- CLI command: `poe isort` (check), `poe isort-fix` (auto-format)
+- Profile: black
+- Python Version: 3.10
+
+Note: May interfere with Ruff code formatting.
+
+## Pre-commit Hooks
+Pre-commit hooks get installed when running `setup.sh` script from `model-training` sub-repo on content root level.
+
+### uv lock sync
+Ensures up-to-date `uv.lock` files by syncing it with the `pyproject.toml`.
+
+### Secret Detection
+Utilizes ``gitleaks`` to prevent that secrets (e.g., API keys, passwords) and secret-like strings get added to the git history.
