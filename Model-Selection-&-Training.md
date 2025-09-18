@@ -216,6 +216,10 @@ All model experiments are tracked via [Weights & Biases](https://wandb.ai/site/)
 
 To facilitate model training and enable the starting of training jobs via the CLI, a custom [`Trainer` class](https://github.com/SteffChef/leezencounter/blob/main/model-training/model_training/trainer.py) was implemented. To start a model training job, a YAML config has to be created, containing information about the dataset used and augmentation parameters. A sample YAML config can be found [here](https://github.com/SteffChef/leezencounter/blob/main/model-training/configs/yolo11n_sample_config.yaml). More information about how to start a training job can be found in the [README](https://github.com/SteffChef/leezencounter/blob/main/model-training/README.md).
 
+A YAML config is divided into training arguments, optional data set splitting arguments, and optional validation arguments. Each training job is associated to a project name in W&B, and output directory, where training logs and callbacks are stored, and the model which is trained. Each training config requires a path to the data config. You can find the config schemas [here](https://github.com/SteffChef/leezencounter/blob/main/model-training/model_training/core/schemas.py). The dependencies and relationships between the individual configs is illustrated below.
+
+<img width="758" height="551" alt="train_config" src="https://github.com/user-attachments/assets/699302f0-48c0-4e11-9c4c-0baa537ca6de" />
+
 We tested many different training configurations. We evaluated the detection problem of a single-class and dual-class approach (i.e., bicycle/saddle only vs. both classes), different augmentation settings, freezing backbone parameters, and different weighting of multi-component loss function. The best performance could be achieved for the following settings:
 - bicycle class only
 - versatile augmentation (cf. section on Data Augmentation for exact parameters)
