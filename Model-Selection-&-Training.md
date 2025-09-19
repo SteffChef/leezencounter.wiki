@@ -154,6 +154,8 @@ We had the following distribution of images by location:
 
 As a last step, we manually labeled all images with two classes: 1) bicycle and 2) saddles. We decided to label saddles as well as a saddle unique identifies a bicycle and we thought that finding saddles in packed bike parking slots might be easier than identifying individual bikes. Interestingly, we found some bikes without saddles during our data collections, which makes it not possible for an object detection model solely trained on saddles to detect a bike as such.
 
+We used [Make Sense](https://www.makesense.ai/) and [Label Studio](https://labelstud.io/) as data annotation tools. Bounding boxes were drawn to over the objects of interest. If an object's center or half of the object was not visible in a frame, we did not annotated it since the nature of anchor-free object detectors like YOLO11 might be misled if half objects correspond to ground truths. Image annotations (i.e., bounding boxes and class labels) were exported in the YOLO format with the following class mapping: 0 -> bicycle, 1 -> saddle.
+
 # Data Preprocessing
 
 This section explains the preprocessing steps applied to raw images before adding them to the final dataset. The goal of this pipeline is to simulate the ESP32-S3 on-device image preprocessing as closely as possible, ensuring that the model was trained on images it will actually face in the real-world and, thus, its on-device performance does not degrade during runtime inference on the embedded hardware.
