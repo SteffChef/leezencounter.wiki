@@ -56,8 +56,7 @@ void recalibrateCamera() {
 
   Serial.println("Recalibration complete.");
 }
-``
-`
+```
 
 </details>
 
