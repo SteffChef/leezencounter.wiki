@@ -62,6 +62,8 @@ void recalibrateCamera() {
 
 This function recalibrates the ESP32-S3 camera’s automatic image correction algorithms (auto white balance, auto exposure, and auto gain) by turning them off, forcing the sensor to reset, re-enabling them, waiting, and discarding unstable frames. This fixed the problem and enabled us to collect images again. Images were taken in a 5-7 seconds interval.
 
+The Arduino sketch used for capturing camera frames can be found [here](https://github.com/SteffChef/leezencounter/blob/main/sketches/camera_capture_w_calibration/camera_capture_w_calibration.ino).
+
 # Data Preparation
 
 As a next step, we had to prepare the raw data for model training.
