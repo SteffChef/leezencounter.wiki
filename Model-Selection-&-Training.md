@@ -1,8 +1,81 @@
 # Data Collection
 
+In order to get a well-performing model, we needed new data for model fine-tuning. Thus, we collected data of the site where the MCU will be deployed. Therefore, we went to a Leezenbox to collect images on-site with the on-device camera of the ESP32S3. Additionally, we received the video recordings of the two on-site security cameras from the Stadtwerke.
+
+For the ESP32S3 camera, we tried different angles by mounting the MCU at different places. Images were stored on SD cards, that can easily injected to the MCU through the corresponding interface. On-site, we tried to cover as much edge cases, that would make the detection of bicycles difficult, as possible (e.g., bikes far in the background, bikes outside the Leezenbox, bikes close to the iron fences, bikes standing closely together, etc.). After an investigation of the taken images, we decided an angle from above (i.e., bird's-eye view) would be the most promising as it allows to recognize bikes well even if an area is quite packed and bikes stand close together. Also, we noticed that the camera angle was too narrow and, thus, decided to switch to another camera module (cf. [Hardware Specifications & Setup](https://github.com/SteffChef/leezencounter/wiki/Hardware-Specifications-&-Setup) for more details). Unfortunately, most of the time our initial camera capture Arduino sketch did not perform well which is why we ended up with few and poor images.
+
+For the security camera footage, we received two videos (one for each security camera) each with a length of ~120 minutes.
+
+As we needed more data, we decided to move to two other locations and collect images from varying scenes and environments, which will result in robust model performances even when the environmental settings changed. The first location was the [Institute for Geoinformatics](https://www.uni-muenster.de/Geoinformatics/en/index.html#) of the University of Münster, where we mounted the MCU between two bike parking lots. Luckily the increased camera angle of the new camera module was wide enough to capture both sides. Images were taken in a 1600 x 1200 resolution (UXGA). Again, we simulated different scenarios of bike parking to cover difficult edge cases. The second location was the residential complex (student dorms) at the [Rudolf Harbig Weg 55-61](https://www.google.com/maps/place/Studierendenwohnanlage+Rudolf-Harbig-Weg/@51.9743373,7.5935197,17z/data=!4m15!1m8!3m7!1s0x47b9ba9dc2c39e31:0xb79b19360298adbe!2sRudolf-Harbig-Weg,+48149+M%C3%BCnster!3b1!8m2!3d51.9743373!4d7.5935197!16s%2Fg%2F1tsynwmj!3m5!1s0x47b9b1ab2a799f49:0xa074747b7b4dea56!8m2!3d51.9748795!4d7.591361!16s%2Fg%2F11rjz9hpkh?entry=ttu&g_ep=EgoyMDI1MDkxNi4wIKXMDSoASAFQAw%3D%3D). This location allowed us to mount the ESP32S3 on the ceiling of the bike parking lots to collect images from above.
+
+During the data collection at the Rudolf-Harbig-Weg, we encountered an issue with the on-device camera that prevented us to collect images. The camera stopped taking images after a couple of seconds. After some research, we found out that an unexpected behavior with the internal camera calibration, that is done by ESP-IDF, led to this error. Thus, we manually reset the camera calibration auto-algorithm by ESP-IDF each time before an image was taken. You can find below the code snippet for the camera recalibration:
+
+<details>
+
+<summary>Camera Recalibration Function</summary>
+
+```c
+void recalibrateCamera() {
+  Serial.println("Forcing camera auto-algorithm recalibration...");
+  sensor_t *s = esp_camera_sensor_get();
+  if (s == NULL) {
+    Serial.println("Failed to get sensor handle");
+    return;
+  }
+
+  // Temporarily disable auto algorithms
+  s->set_whitebal(s, 0);      // Turn off AWB
+  s->set_exposure_ctrl(s, 0); // Turn off AEC
+  s->set_gain_ctrl(s, 0);     // Turn off AGC
+
+  // Capture and discard a frame to apply the OFF settings
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (fb) {
+    esp_camera_fb_return(fb);
+  }
+
+  // Re-enable the automatic algorithms
+  s->set_whitebal(s, 1);     // Enable Auto White Balance
+  s->set_exposure_ctrl(s, 1); // Enable Auto Exposure Control
+  s->set_gain_ctrl(s, 1);     // Enable Auto Gain Control
+
+  // Wait for the algorithms to stabilize.
+  delay(1200); // Give it over a second to stabilize.
+
+  // Capture and discard a few more frames to let AWB and others converge.
+  for (int i=0; i<4; i++) {
+    fb = esp_camera_fb_get();
+    if (fb) {
+      esp_camera_fb_return(fb);
+    } else {
+      // If we can't even get a frame here, something is wrong.
+      Serial.println("Failed to get frame during stabilization.");
+      break;
+    }
+  }
+
+  Serial.println("Recalibration complete.");
+}
+``
+`
+
+</details>
+
+This function recalibrates the ESP32-S3 camera’s automatic image correction algorithms (auto white balance, auto exposure, and auto gain) by turning them off, forcing the sensor to reset, re-enabling them, waiting, and discarding unstable frames. This fixed the problem and enabled us to collect images again. Images were taken in a 5-7 seconds interval.
+
 # Data Preparation
 
-- frame extraction from video footage (security camera)
+As a next step, we had to prepare the raw data for model training.
+
+For the security camera footage, we extracted frames from pre-defined time ranges as not each time range contained useful data. We used the following time ranges (in minutes):
+
+- 8:34 to 9:00
+- 14:34 to 15:00
+- 25:34 to 26:00
+- 48:34 to 49:00
+- 51:34 to 52:00
+
+We extracted ~25 frames per time range. We utilized OpenCV for frame extraction. You can find below the code snippet that was used for frame extraction:
 
 <details>
 
@@ -69,6 +142,16 @@ print("Finished extracting frames.")
 ```
 
 </details>
+
+For the ESP32S3-captured images, many near-duplicate images (i.e., no or little scene changes between images) were contained. Thus, we manually filtered the near-duplicates, which cut the amount of useful images by a factor of three.
+
+We had the following distribution of images by location:
+
+- Rudolf-Harbig-Weg: 203 images
+- Institute for Geoinformatics: 62 images
+- Leezenbox in Mecklenbeck: 71 images
+
+As a last step, we manually labeled all images with two classes: 1) bicycle and 2) saddles. We decided to label saddles as well as a saddle unique identifies a bicycle and we thought that finding saddles in packed bike parking slots might be easier than identifying individual bikes. Interestingly, we found some bikes without saddles during our data collections, which makes it not possible for an object detection model solely trained on saddles to detect a bike as such.
 
 # Data Preprocessing
 
