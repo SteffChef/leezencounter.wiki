@@ -19,9 +19,9 @@
 4. For **JoinEUI**, you can enter 0000000000000000. Then, provide a **Device ID** and generate the authentication keys. Once completed, click **Register End Device**.
 <img width="570" height="358" alt="Pasted image 20250923110819" src="https://github.com/user-attachments/assets/989321cd-425f-406d-b8bb-eafffb2d39f8" />
 
- 5. After successfully registering the end device, you can edit the Arduino sketch to authenticate the device with the credentials generated in step 4. The sketch can be found in the **sketches/lorawan_send** folder, which contains two files: **LoRaWAN_Script.ino** and **config.h**. The config file includes the required attributes for authentication, such as **AppKey** and **DevEUI**. You can copy the credentials of your end device and paste them into the script. _(Hint: in the copy section, there is a button on the left to convert the values into the required hexadecimal format.)_
-
 # LoRaWAN - End Device Configuration
+
+After successfully registering the end device, you can edit the Arduino sketch to authenticate the device with the credentials generated in step 4. The sketch can be found in the **sketches/lorawan_send** folder, which contains two files: **LoRaWAN_Script.ino** and **config.h**. The config file includes the required attributes for authentication, such as **AppKey** and **DevEUI**. You can copy the credentials of your end device and paste them into the script. _(Hint: in the copy section, there is a button on the left to convert the values into the required hexadecimal format.)_
 
 # BLE - Server Configuration
 
