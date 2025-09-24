@@ -39,7 +39,7 @@ ESP-IDF allows to load the Arduino core a component, which gets deployed on the 
 
 After implementing these fixes, the program did not crash anymore but the ESP32-S3 wasn't able to connect to the LoRa module. We suspect that external Arduino libraries like RadioLib were not tested with the Arduino core for ESP-IDF projects and, thus, may not work the same way as under (full) Arduino. A full list of external Arduino libraries that were tested for the Arduino core component can be found [here](https://github.com/espressif/arduino-esp32/blob/gh-pages/LIBRARIES_TEST.md). As RadioLib is not listed there, this supports our assumption.
 
-Other approaches and repositories we tried:
+Other approaches and repositories we tried without success:
 - https://github.com/sukesh-ak/Arduino-Library-with-IDF
 - https://github.com/nopnop2002/esp-idf-sx126x
 - https://github.com/TobleMiner/lmic-esp-idf
