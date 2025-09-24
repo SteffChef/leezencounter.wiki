@@ -39,6 +39,16 @@ ESP-IDF allows to load the Arduino core a component, which gets deployed on the 
 
 After implementing these fixes, the program did not crash anymore but the ESP32-S3 wasn't able to connect to the LoRa module. We suspect that external Arduino libraries like RadioLib were not tested with the Arduino core for ESP-IDF projects and, thus, may not work the same way as under (full) Arduino. A full list of external Arduino libraries that were tested for the Arduino core component can be found [here](https://github.com/espressif/arduino-esp32/blob/gh-pages/LIBRARIES_TEST.md). As RadioLib is not listed there, this supports our assumption.
 
+Other approaches and repositories we tried:
+- https://github.com/sukesh-ak/Arduino-Library-with-IDF
+- https://github.com/nopnop2002/esp-idf-sx126x
+- https://github.com/TobleMiner/lmic-esp-idf
+- https://github.com/Inteform/esp32-lora-library
+- https://github.com/rgot-org/EzLoRaWAN/tree/main
+- https://github.com/ropg/LoRaWAN_ESP32
+
+Funnily enough, this seems to be a well-known problem in the Espressif community: https://esp32.com/viewtopic.php?t=21431
+
 The BLE approach seemed to be easier to implement as official guides from Espressif exist how to do this for two ESP32-S3 devices, which is why we started implementing this approach as a second alternative. However, this approach also has some nice side effects: multiple BLE client MCUs can we deployed, which run the compressed YOLO model and send their individual predictions to one central MCU serves as the BLE server. Thus, multiple BLE client MCUs can be deployed across a public area and results can be send to a single BLE server. This allows full utilization coverage of entire public spaces. In contrast, relying on a single MCU running all components might also require multiple MCUs to cover the same public space and capture the utilization coverage, which requires as much LoRa modules and corresponding TTN configurations as MCUs are needed to capture the public space.
 
 
