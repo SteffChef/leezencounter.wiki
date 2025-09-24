@@ -25,6 +25,10 @@ After successfully registering the end device, you can edit the Arduino sketch t
 
 # BLE - Server Configuration
 
+# BLE - Client Configuration
+
+# BLE - Workaround Explanation
+
 The BLE client runs under ESP-IDF. In theory, it should be possible to run all the components (i.e., model inference, connection to LoRa module, data transmission via LoRaWAN) on a single MCU. However, in practice this is a tough task as several technical challenges occurred when trying to implement this single-chip solution. In the following, we explain our implementation approaches and problems we faced.
 
 At the time of implementing our solution, ESP-IDF did not provide an out-of-the-box solution for running LoRaWAN sending instructions for the XIAO ESP32-S3 together with the SX126x LoRa module family. Deprecated packages exist for other chipsets. For instance, [ttn-esp32](https://github.com/manuelbl/ttn-esp32) provides a non-Arduino implementation for sending messages via LoRaWAN for the SX127x LoRa module family (SX127x is the predecessor of SX126x and, thus, an older generation). We tried to transfer this package to the SX126x but the two chip series are fundamentally different as they come with different GPIO and SPI configurations and other hardware settings. Thus, running this component in ESP-IDF for our LoRa module did not work.
@@ -51,5 +55,3 @@ Funnily enough, this seems to be a well-known problem in the Espressif community
 
 The BLE approach seemed to be easier to implement as official guides from Espressif exist how to do this for two ESP32-S3 devices, which is why we started implementing this approach as a second alternative. However, this approach also has some nice side effects: multiple BLE client MCUs can we deployed, which run the compressed YOLO model and send their individual predictions to one central MCU serves as the BLE server. Thus, multiple BLE client MCUs can be deployed across a public area and results can be send to a single BLE server. This allows full utilization coverage of entire public spaces. In contrast, relying on a single MCU running all components might also require multiple MCUs to cover the same public space and capture the utilization coverage, which requires as much LoRa modules and corresponding TTN configurations as MCUs are needed to capture the public space.
 
-
-# BLE - Client Configuration
