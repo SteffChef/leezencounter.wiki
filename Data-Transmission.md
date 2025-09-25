@@ -32,6 +32,11 @@ We use multiple network protocols in this project:
 
 After successfully registering the end device, you can edit the Arduino sketch to authenticate the device with the credentials generated in step 4. The sketch can be found in the **sketches/lorawan_send** folder, which contains two files: **LoRaWAN_Script.ino** and **config.h**. The config file includes the required attributes for authentication, such as **AppKey** and **DevEUI**. You can copy the credentials of your end device and paste them into the script. _(Hint: in the copy section, there is a button on the left to convert the values into the required hexadecimal format.)_
 
+From a hardware perspective, we connected the Wio-SX1262 LoRa kit to the XIAO ESP32S3 by soldering. This creates a single unit and enables data transmission from the ESP32S3 through the Wio-SX1262 module via wired connections.  
+
+Alternatively, an expansion board can be used.  
+Example implementation: [Configuring Wio-SX1262 with XIAO ESP32S3 Kit as a LoRaWAN Sensor Node](https://youtu.be/7NptcHkVcpk?feature=shared)
+
 # BLE - Server Configuration
 
 # BLE - Client Configuration
