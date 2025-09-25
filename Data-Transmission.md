@@ -1,6 +1,11 @@
 # Network Architecture
 <img width="1000" height="501" alt="image" src="https://github.com/user-attachments/assets/a42ecdbc-8d78-4bb4-b2fa-71998894a929" />
 
+We use multiple network protocols in this project:  
+
+* **LoRaWAN** (via The Things Network) is used as the Wide Area Network (WAN) protocol because it offers long-range coverage and low-power, machine-to-machine (M2M) communication.  
+* **BLE (Bluetooth Low Energy)** is used as the Personal Area Network (PAN) protocol. We use two MCUs: one analyzes and extracts bicycles from the captured photos, and the other sends the data to the TTN LoRaWAN server.
+
 # LoRaWAN - The Things Network Setup
 1.  Register on the TTN Console: [https://console.cloud.thethings.network/](https://console.cloud.thethings.network/)
 
