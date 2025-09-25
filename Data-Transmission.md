@@ -1,4 +1,6 @@
 # Network Architecture
+<img width="1000" height="501" alt="image" src="https://github.com/user-attachments/assets/a42ecdbc-8d78-4bb4-b2fa-71998894a929" />
+
 # LoRaWAN - The Things Network Setup
 1.  Register on the TTN Console: [https://console.cloud.thethings.network/](https://console.cloud.thethings.network/)
 
