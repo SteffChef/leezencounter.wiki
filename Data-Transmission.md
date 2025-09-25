@@ -4,7 +4,9 @@
 We use multiple network protocols in this project:  
 
 * **LoRaWAN** (via The Things Network) is used as the Wide Area Network (WAN) protocol because it offers long-range coverage and low-power, machine-to-machine (M2M) communication.  
+* **The Things Network** is used as the LoRaWAN provider because it offers a robust, reliable, and wide network across the EU.
 * **BLE (Bluetooth Low Energy)** is used as the Personal Area Network (PAN) protocol. We use two MCUs: one analyzes and extracts bicycles from the captured photos, and the other sends the data to the TTN LoRaWAN server.
+* **Application Server** is a self-hosted full-stack Next.js application with a PostgreSQL database. It serves content to end users, including features such as parking spot booking and a dashboard that displays the occupancy of the Leezenboxes.
 
 # LoRaWAN - The Things Network Setup
 1.  Register on the TTN Console: [https://console.cloud.thethings.network/](https://console.cloud.thethings.network/)
