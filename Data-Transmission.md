@@ -37,9 +37,7 @@ From a hardware perspective, we connected the Wio-SX1262 LoRa kit to the XIAO ES
 Alternatively, an expansion board can be used.  
 Example implementation: [Configuring Wio-SX1262 with XIAO ESP32S3 Kit as a LoRaWAN Sensor Node](https://youtu.be/7NptcHkVcpk?feature=shared)
 
-# BLE - Server Configuration
-
-# BLE - Client Configuration
+# BLE - Server & Client Configuration
 
 # BLE - Workaround Explanation
 
