@@ -38,6 +38,7 @@ Alternatively, an expansion board can be used.
 Example implementation: [Configuring Wio-SX1262 with XIAO ESP32S3 Kit as a LoRaWAN Sensor Node](https://youtu.be/7NptcHkVcpk?feature=shared)
 
 # BLE - Server & Client Configuration
+Bluetooth Low Energy (BLE) is an M2M protocol. Thanks to its low energy consumption, it can transmit small payloads efficiently within a Personal Area Network (PAN). BLE uses a server–client architecture (sometimes referred to as master–slave). In this model, the server provides data and services, while the client connects to the server to send and receive data.
 
 # BLE - Workaround Explanation
 
