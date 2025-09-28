@@ -1,7 +1,6 @@
 # Leezencounter Web Application Documentation
 
-<img width="1034" height="509" alt="image" src="https://github.com/user-attachments/assets/44f7679c-03a3-49da-8244-7599f166ccc6" />
-
+<img width="863" height="607" alt="image" src="https://github.com/user-attachments/assets/75c5f337-8be4-4985-9949-8528e50bd737" />
 
 ## Overview
 
