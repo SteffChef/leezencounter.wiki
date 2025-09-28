@@ -1,5 +1,8 @@
 # Leezencounter Web Application Documentation
 
+<img width="1034" height="509" alt="image" src="https://github.com/user-attachments/assets/44f7679c-03a3-49da-8244-7599f166ccc6" />
+
+
 ## Overview
 
 The Leezencounter Web Application is a comprehensive monitoring dashboard for bicycle storage facilities (Leezenboxes) in Münster, Germany. Built as part of a TinyAIoT university project, it combines computer vision, IoT sensors, and web technologies to track bicycle occupancy patterns in real-time.
@@ -342,33 +345,3 @@ interface TTNPrediction {
 
 ### Technical Improvements
 - **Real-time Updates**: WebSocket integration for live data
-
-## Contributing
-
-### Development Setup
-1. Fork the repository
-2. Create feature branch
-3. Follow TypeScript and ESLint configurations
-4. Submit pull request with tests
-
-### Code Standards
-- **TypeScript**: Strict type checking required
-- **Component Structure**: Consistent file organization
-- **Documentation**: Inline comments for complex logic
-- **Testing**: Unit tests for critical functions
-
-## Support
-
-### Technical Issues
-- **GitHub Issues**: Bug reports and feature requests
-- **Documentation**: This file and inline code comments
-- **Community**: University project collaboration
-
-### Contact
-- **Project Team**: Master's students at University of Münster
-- **Course**: Project Seminar: TinyAIoT
-- **Institution**: University of Münster, Germany
-
----
-
-*This documentation covers the complete web application architecture for the Leezencounter project. For questions about the broader IoT system including hardware and ML components, refer to the respective documentation in the `model-deployment/` and `model-training/` directories.*
