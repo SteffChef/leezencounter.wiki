@@ -1,1 +1,7 @@
-This is the wiki page for hardware specifications and setup
+# XIAO ESP32S3
+
+# WIO-SX1262 LoRa KIT
+
+# Li-Ion Battery 
+
+# Battery Case
