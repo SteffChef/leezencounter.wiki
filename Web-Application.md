@@ -285,30 +285,12 @@ interface TTNPrediction {
 }
 ```
 
-## Integration Points
-
-### The Things Network (TTN)
-- **Webhook Endpoint**: `/api/ttn-data` receives LoRaWAN payloads
-- **Data Processing**: Automatic parsing and validation of sensor data
-- **Device Management**: Multiple devices supported with unique identifiers
-
-### Computer Vision Pipeline
-- **YOLO Models**: Object detection results from ESP32 devices
-- **Bounding Boxes**: Spatial coordinates for detected bicycles
-- **Confidence Scores**: Filtering based on detection reliability
-
 ## Performance Optimizations
 
-### Frontend
 - **Server Components**: Reduced client-side JavaScript
 - **Image Optimization**: Next.js automatic image optimization
 - **Code Splitting**: Dynamic imports for large components
 - **Caching**: Strategic use of React Server Components caching
-
-### Backend
-- **Connection Pooling**: Efficient database connections
-- **Query Optimization**: Indexed database queries
-- **JSON Processing**: Optimized JSONB operations in PostgreSQL
 
 ## Security Considerations
 
@@ -324,15 +306,8 @@ interface TTNPrediction {
 
 ## Monitoring & Maintenance
 
-### Automated Tasks
 - **Daily Cron Job**: Database maintenance and cleanup
-- **Health Checks**: API endpoint monitoring
 - **Error Logging**: Comprehensive error tracking
-
-### Analytics
-- **Usage Patterns**: Dashboard for occupancy trends
-- **System Health**: Performance monitoring
-- **Data Quality**: Validation of incoming sensor data
 
 ## Future Enhancements
 
