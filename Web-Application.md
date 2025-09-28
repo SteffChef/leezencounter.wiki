@@ -7,6 +7,20 @@
 The Leezencounter Web Application is a comprehensive monitoring dashboard for bicycle storage facilities (Leezenboxes) in Münster, Germany. Built as part of a TinyAIoT university project, it combines computer vision, IoT sensors, and web technologies to track bicycle occupancy patterns in real-time.
 The underlying code for our webapplication can be found [here](https://github.com/SteffChef/leezencounter/tree/main/webapplication)
 
+<img width="1205" height="459" alt="image" src="https://github.com/user-attachments/assets/251d9b2d-4452-4f38-a1c1-4ffa8c68a25f" />
+
+The need for a web application quickly became apparent during the project, as visualizing the data inferred by our vision models in real time proved challenging. Since the application was not the primary focus of our work, we aimed to keep the architecture lean while ensuring it remained modern and maintainable. A combined frontend and backend built with the Next.js metaframework, paired with a PostgreSQL instance, provided a robust yet modular solution. Development was further streamlined through tools such as Tailwind CSS, Shadcn UI, and seamless deployments via Vercel.
+
+The resulting application is performant and offers the following key features:
+
+- Management of Leezenboxes
+- Map-based visualization of Leezenboxes
+- Detailed per-Leezenbox insights
+- Visualization of inferred bounding boxes
+- A wide range of statistical analyses
+
+A live demo is available [here](https://leezencounter.vercel.app/).
+
 ## Technology Stack
 
 ### Frontend
