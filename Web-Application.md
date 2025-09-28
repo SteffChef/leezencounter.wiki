@@ -108,12 +108,6 @@ Stores sensor data from The Things Network:
 - updated_at: TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 ```
 
-### Indexes
-- Device ID and timestamp for efficient queries
-- Location-based filtering
-- JSONB GIN index for prediction searches
-- Composite unique constraint on device_id + timestamp
-
 ## API Endpoints
 
 ### Leezenbox Management
@@ -225,6 +219,13 @@ npm start
 }
 ```
 
+### Leezenbox setup
+1. Create Leezenbox on the Leezenbox overview page. [View in demo](https://leezencounter.vercel.app/leezenboxes)
+2. Set the TTN location key as the same value as the location parameter in the detection model on the esp. [Link](https://github.com/SteffChef/leezencounter/blob/main/model-deployment/yolo11_detect/main/main.cpp#L41)
+<img width="747" height="144" alt="image" src="https://github.com/user-attachments/assets/72aa6371-cf35-4a33-bd5e-1d269198ffcb" />
+3. Finish setup and observe datapoints delivered by TTN.
+
+
 ### Code Quality
 - **ESLint**: Code linting with Next.js configuration
 - **TypeScript**: Strict type checking enabled
@@ -284,30 +285,6 @@ interface TTNPrediction {
   confidence?: number;
 }
 ```
-
-## Performance Optimizations
-
-- **Server Components**: Reduced client-side JavaScript
-- **Image Optimization**: Next.js automatic image optimization
-- **Code Splitting**: Dynamic imports for large components
-- **Caching**: Strategic use of React Server Components caching
-
-## Security Considerations
-
-### Data Protection
-- **Input Validation**: Zod schemas for all user inputs
-- **SQL Injection Prevention**: Parameterized queries
-- **CORS Configuration**: Controlled cross-origin requests
-
-### Privacy
-- **No Personal Data**: Only bicycle counts, no individual tracking
-- **Local Processing**: Computer vision runs on edge devices
-- **Minimal Data Retention**: Configurable data purging
-
-## Monitoring & Maintenance
-
-- **Daily Cron Job**: Database maintenance and cleanup
-- **Error Logging**: Comprehensive error tracking
 
 ## Future Enhancements
 
