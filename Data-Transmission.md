@@ -40,6 +40,41 @@ Example implementation: [Configuring Wio-SX1262 with XIAO ESP32S3 Kit as a LoRaW
 # BLE - Server & Client Configuration
 Bluetooth Low Energy (BLE) is an M2M protocol. Thanks to its low energy consumption, it can transmit small payloads efficiently within a Personal Area Network (PAN). BLE uses a server–client architecture (sometimes referred to as master–slave). In this model, the server provides data and services, while the client connects to the server to send and receive data.
 
+# TTN - Uplink Decoder Configuration
+
+In our project, IoT devices send image analysis results as JSON over raw bytes. For example, a typical payload looks like:
+
+```json
+{
+  "device_id": "dev01",
+  "location": "Warehouse A",
+  "confidence_threshold": 0.7,
+  "timestamp": "2025-09-29T16:00:00Z",
+  "total_detected": 3,
+  "predictions": [
+    {"label": "person", "confidence": 0.95},
+    {"label": "box", "confidence": 0.80},
+    {"label": "forklift", "confidence": 0.78}
+  ]
+}
+
+Without a decoder:
+* The payload appears as unreadable bytes.
+* JSON cannot be directly interpreted or used.
+* Analytics, dashboards, and AI processing cannot consume the data.
+
+Configuring an uplink decoder ensures that:
+* Raw bytes are automatically converted into structured JSON data.
+* Device information, detection results, and predictions are readable and usable.
+* Data can be easily integrated into analytics, dashboards, alerts, or AI pipelines.
+
+To add a custom decoder:
+
+Go to your The Things Network console (e.g., The Things Network).
+Navigate to your project → Payload Formatters.
+Select Uplink → Custom Javascript Formatter and paste the decodeUplink function.
+
+
 # BLE - Workaround Explanation
 
 The BLE client runs under ESP-IDF. In theory, it should be possible to run all the components (i.e., model inference, connection to LoRa module, data transmission via LoRaWAN) on a single MCU. However, in practice this is a tough task as several technical challenges occurred when trying to implement this single-chip solution. In the following, we explain our implementation approaches and problems we faced.
