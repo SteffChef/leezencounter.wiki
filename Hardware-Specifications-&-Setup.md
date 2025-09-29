@@ -6,17 +6,13 @@ The Seeed Studio XIAO ESP32S3 serves as the main microcontroller for this projec
 * USB-C interface for programming and power
 * Supports low-power modes for extended battery life
 
-⸻
-
 # WIO-SX1262 LoRa Kit
 
 The WIO-SX1262 module provides long-range, low-power communication via LoRa.
 * Based on the Semtech SX1262 transceiver
 * Operates in the 868/915 MHz ISM band (depending on region)
 * Compatible with LoRaWAN for IoT networking
-* Enables reliable data transmission over several kilometers
-
-⸻
+* Enables reliable data transmission over several kilometers.
 
 # ESP Case + Battery
 
