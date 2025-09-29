@@ -47,14 +47,11 @@ In our project, IoT devices send image analysis results as JSON over raw bytes. 
 ```json
 {
   "device_id": "dev01",
-  "location": "Warehouse A",
+  "location": "Leezenbox-Meklenbeck A",
   "confidence_threshold": 0.7,
   "timestamp": "2025-09-29T16:00:00Z",
   "total_detected": 3,
   "predictions": [
-    {"label": "person", "confidence": 0.95},
-    {"label": "box", "confidence": 0.80},
-    {"label": "forklift", "confidence": 0.78}
   ]
 }
 ```
