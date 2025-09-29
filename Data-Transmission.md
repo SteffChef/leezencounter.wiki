@@ -57,6 +57,7 @@ In our project, IoT devices send image analysis results as JSON over raw bytes. 
     {"label": "forklift", "confidence": 0.78}
   ]
 }
+```
 
 Without a decoder:
 * The payload appears as unreadable bytes.
@@ -74,6 +75,31 @@ Go to your The Things Network console (e.g., The Things Network).
 Navigate to your project → Payload Formatters.
 Select Uplink → Custom Javascript Formatter and paste the decodeUplink function.
 
+```javascript
+function decodeUplink(input) {
+  let data = {};
+  try {
+    // Convert raw byte array to string
+    let jsonString = String.fromCharCode.apply(null, input.bytes);
+    // Parse JSON
+    data = JSON.parse(jsonString);
+  } catch (err) {
+    return {
+      errors: ["Invalid JSON payload", err.toString()]
+    };
+  }
+  return {
+    data: {
+      device_id: data.device_id,           // Unique device ID
+      location: data.location,             // Device location
+      confidence_threshold: data.confidence_threshold, // Detection threshold
+      timestamp: data.timestamp,           // Event timestamp
+      total_detected: data.total_detected, // Total objects detected
+      predictions: data.predictions        // Array of detected objects
+    }
+  };
+}
+```
 
 # BLE - Workaround Explanation
 
