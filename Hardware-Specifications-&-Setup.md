@@ -6,7 +6,7 @@ The Seeed Studio XIAO ESP32S3 serves as the main microcontroller for this projec
 * USB-C interface for programming and power
 * Supports low-power modes for extended battery life
 
-we replaced the default camera module with the OV2640 21mm 160 Degrees Camera.
+We replaced the default camera module with the OV2640 21mm 160 Degrees Camera.
 
 # WIO-SX1262 LoRa Kit
 
