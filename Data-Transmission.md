@@ -40,7 +40,7 @@ Example implementation: [Configuring Wio-SX1262 with XIAO ESP32S3 Kit as a LoRaW
 # BLE - Server & Client Configuration
 Bluetooth Low Energy (BLE) is an M2M protocol. Thanks to its low energy consumption, it can transmit small payloads efficiently within a Personal Area Network (PAN). BLE uses a server–client architecture (sometimes referred to as master–slave). In this model, the server provides data and services, while the client connects to the server to send and receive data.
 
-# TTN - Uplink Decoder Configuration
+# TTN - Uplink Formatter Configuration
 
 In our project, IoT devices send image analysis results as JSON over raw bytes. For example, a typical payload looks like:
 
